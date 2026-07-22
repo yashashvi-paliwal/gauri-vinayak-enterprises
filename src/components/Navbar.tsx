@@ -37,7 +37,7 @@ export default function Navbar() {
       <nav className="max-w-7xl mx-auto px-4 lg:px-10 h-[64px] flex items-center justify-between">
         {/* Logo */}
         <Link href="#hero" className="flex items-center gap-2 group">
-          <div className="relative w-14 h-14 sm:w-20 sm:h-20 flex-shrink-0">
+          <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 drop-shadow-md">
             <Image src="/gvlogo.png" alt="Gauri Vinayak logo" fill className="object-contain" />
           </div>
           <span

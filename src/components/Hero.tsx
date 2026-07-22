@@ -13,7 +13,22 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 w-full py-16 lg:py-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left — Text */}
-          <div>
+          <div className="relative">
+            {/* Watermark logo — faded behind all text, mobile only */}
+            <div className="lg:hidden absolute inset-0 flex items-center justify-center pointer-events-none select-none -z-0">
+              <div className="relative w-72 h-72 opacity-[0.28]">
+                <Image
+                  src="/gvlogo.png"
+                  alt=""
+                  fill
+                  className="object-contain"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+
+            {/* All text content sits above the watermark */}
+            <div className="relative z-10">
             {/* Badge */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -140,6 +155,7 @@ export default function Hero() {
                 </div>
               ))}
             </motion.div>
+            </div>
           </div>
 
           {/* Right — Image with floating card */}
