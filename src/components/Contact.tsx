@@ -137,20 +137,39 @@ export default function Contact() {
                     {item.label}
                   </span>
                 </div>
-                {item.value.map((line, j) => (
-                  <p
-                    key={j}
-                    className={`text-[15px] leading-relaxed ${
-                      j === 0
-                        ? "text-white font-medium"
-                        : j === item.value.length - 1 && item.value.length > 1
-                          ? "text-[#9C8878] text-[13px]"
-                          : "text-white"
-                    }`}
-                  >
-                    {line}
-                  </p>
-                ))}
+                {item.value.map((line, j) => {
+                  const isTel = item.label === "Phone";
+                  const isEmail = item.label === "Email";
+                  const className = `text-[15px] leading-relaxed ${
+                    j === 0
+                      ? "text-white font-medium"
+                      : j === item.value.length - 1 && item.value.length > 1
+                        ? "text-[#9C8878] text-[13px]"
+                        : "text-white"
+                  }`;
+
+                  if (isTel) {
+                    const digits = line.replace(/\s+/g, "");
+                    return (
+                      <a key={j} href={`tel:${digits}`} className={`${className} hover:text-[#C8441A] transition-colors`}>
+                        {line}
+                      </a>
+                    );
+                  }
+                  if (isEmail) {
+                    const gmailUrl = `https://mail.google.com/mail/?view=cm&to=${line}`;
+                    return (
+                      <a key={j} href={gmailUrl} target="_blank" rel="noopener noreferrer" className={`${className} hover:text-[#C8441A] transition-colors`}>
+                        {line}
+                      </a>
+                    );
+                  }
+                  return (
+                    <p key={j} className={className}>
+                      {line}
+                    </p>
+                  );
+                })}
               </motion.div>
             ))}
           </div>
